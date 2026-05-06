@@ -352,11 +352,14 @@ display: none;
 </div>
 
 
-<div id="unmc-workshop-federated-learning-using-pda" class="section level1">
-<h1>UNMC workshop: Federated Learning Using PDA</h1>
-</div>
-<div id="afternoon-session-pda-ota-practice-software-setup" class="section level1">
-<h1>Afternoon session PDA-OTA practice software setup</h1>
+<div id="gsu-2026-workshop-on-biostatistics-and-bioinformatics-empowering-your-study-through-federated-learning-pda-and-the-new-mosaic-framework" class="section level1">
+<h1>GSU 2026 Workshop on Biostatistics and Bioinformatics: Empowering
+Your Study Through Federated Learning: PDA and the New MOSAiC
+Framework</h1>
+<p>Privacy-preserving Distributed Algorithms (PDA) is a federated
+learning framework for statistical analyses using multi-site data. In
+this demo session we will use synthetic data to run PDA example
+projects.</p>
 <ol style="list-style-type: decimal">
 <li>Install R (v4.4.3 or later) and Rstudio:</li>
 </ol>
@@ -379,23 +382,33 @@ require(ggplot2)</code></pre>
 ZIP):</li>
 </ol>
 <ul>
-<li><a href="https://github.com/chongliang-luo/UNMC_workshop/" class="uri">https://github.com/chongliang-luo/UNMC_workshop/</a></li>
+<li><a href="https://github.com/chongliang-luo/GSU_workshop/" class="uri">https://github.com/chongliang-luo/GSU_workshop/</a></li>
 </ul>
 <ol start="4" style="list-style-type: decimal">
-<li>Source pda code. For this workshop we will use the pda package on
-Github. Please directly source the code from Github, no need to install
-the package.</li>
+<li>Install the <code>pda</code> package. For this workshop we will use
+the pda package. We can install it from CRAN or GitHub.</li>
 </ol>
+<pre class="r"><code># Install PDA from CRAN:
+install.packages(&quot;pda&quot;)
+library(pda)
+
+# Or you can install the latest version from GitHub:
+install.packages(&quot;devtools&quot;)
+library(devtools)
+devtools::install_github(&quot;penncil/pda&quot;)
+library(pda)</code></pre>
+<p>You can also directly source the functions we will be using from
+Github (no need to install the whole package).</p>
 <pre class="r"><code>source(&#39;https://github.com/Penncil/pda/raw/master/R/pda.R&#39;)
 source(&#39;https://github.com/Penncil/pda/raw/master/R/DLM.R&#39;)
 source(&#39;https://github.com/Penncil/pda/raw/master/R/dlmm.R&#39;)
 source(&#39;https://github.com/Penncil/pda/raw/master/R/ODAL.R&#39;)</code></pre>
 <ol start="5" style="list-style-type: decimal">
 <li>We will use the online whiteboard “Canva” for discussion during the
-afternoon session. Link here:</li>
+demo session. Link here:</li>
 </ol>
 <ul>
-<li><a href="https://www.canva.com/design/DAGmCSLiuC0/t-eUoSnoqJ7I8U3a6-pcXw/edit?utm_content=DAGmCSLiuC0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton" class="uri">https://www.canva.com/design/DAGmCSLiuC0/t-eUoSnoqJ7I8U3a6-pcXw/edit?utm_content=DAGmCSLiuC0&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton</a></li>
+<li><a href="https://canva.link/iz2gi6dnu3074j2" class="uri">https://canva.link/iz2gi6dnu3074j2</a></li>
 </ul>
 </div>
 

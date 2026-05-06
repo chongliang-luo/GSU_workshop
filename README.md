@@ -1,7 +1,8 @@
-UNMC workshop: Federated Learning Using PDA 
+GSU 2026 Workshop on Biostatistics and Bioinformatics: Empowering Your Study Through Federated Learning: PDA and the New MOSAiC Framework
 ==============================================
    
-# Afternoon session PDA-OTA practice software setup
+Privacy-preserving Distributed Algorithms (PDA) is a federated learning framework for statistical analyses using multi-site data. In this demo session we will use synthetic data to run PDA example projects. 
+
 1. Install R (v4.4.3 or later) and Rstudio:
   - https://posit.co/download/rstudio-desktop/
   
@@ -18,10 +19,22 @@ require(ggplot2)
 ```
 
 3. Download practice R code to your folder (Code -> Download ZIP): 
-- https://github.com/chongliang-luo/UNMC_workshop/
+- https://github.com/chongliang-luo/GSU_workshop/
   
-4. Source pda code. 
-For this workshop we will use the pda package on Github. Please directly source the code from Github, no need to install the package.
+4. Install the `pda` package. 
+For this workshop we will use the pda package. We can install it from CRAN or GitHub. 
+```r
+# Install PDA from CRAN:
+install.packages("pda")
+library(pda)
+
+# Or you can install the latest version from GitHub:
+install.packages("devtools")
+library(devtools)
+devtools::install_github("penncil/pda")
+library(pda)
+```
+You can also directly source the functions we will be using from Github (no need to install the whole package).
 ```r
 source('https://github.com/Penncil/pda/raw/master/R/pda.R')
 source('https://github.com/Penncil/pda/raw/master/R/DLM.R')
@@ -29,6 +42,5 @@ source('https://github.com/Penncil/pda/raw/master/R/dlmm.R')
 source('https://github.com/Penncil/pda/raw/master/R/ODAL.R')
 ```
  
-
-5. We will use the online whiteboard "Canva" for discussion during the afternoon session. Link here:
-- https://www.canva.com/design/DAGmCSLiuC0/t-eUoSnoqJ7I8U3a6-pcXw/edit?utm_content=DAGmCSLiuC0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+5. We will use the online whiteboard "Canva" for discussion during the demo session. Link here:
+- https://canva.link/iz2gi6dnu3074j2
