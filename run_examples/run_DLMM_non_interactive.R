@@ -1,5 +1,5 @@
 ################################################################################
-################   UNMC workshop: PDA-OTA practice #1 DLMM  ####################
+################   GSU workshop: PDA-OTA practice #1 DLMM  ####################
 ################################################################################
 
 
@@ -18,7 +18,16 @@ require(minqa)
 require(numDeriv)
 
 
-## let's directly source pda functions from Github, please don't try to install from CRAN or Github
+## For this workshop we will use the pda package. We can install it from CRAN or GitHub. 
+# Install PDA from CRAN:
+install.packages("pda") 
+# Or you can install the latest version from GitHub:
+install.packages("devtools")
+library(devtools)
+devtools::install_github("penncil/pda")
+library(pda)
+
+# You can also directly source the functions we will be using from Github (no need to install the whole package).
 source('https://github.com/Penncil/pda/raw/master/R/pda.R')
 source('https://github.com/Penncil/pda/raw/master/R/DLM.R')
 source('https://github.com/Penncil/pda/raw/master/R/dlmm.R')
@@ -27,21 +36,21 @@ source('https://github.com/Penncil/pda/raw/master/R/ODAL.R')
 
 ## local working directory
 # ***CHANGE THIS TO YOUR DIR***
-setwd('/Users/chongliang/Dropbox/PDA-git/UNMC_workshop/run_examples/ota_cloud') 
+setwd('/Users/chongliang/Dropbox/GSU_PDA_tutorial/GSU workshop/GSU_workshop/GSU_workshop/run_examples/ota_cloud') 
 # ***CHANGE THIS TO YOUR SITE***
-mysite = 'MedicalCenter'      # 'MedicalCenter', 'Lincoln', 'Omaha', 'Kearney'
+mysite = 'GSU'      # 'GSU', 'UGA', 'Emory', 'GIT',  
 
 
 
 mydir = 'COVID_LOS_DLMM'      # my project working dir 
 dir.create(mydir)             # create project working dir
-site.name = c('MedicalCenter', 'Lincoln', 'Omaha', 'Kearney')
+site.name = c('GSU', 'UGA', 'Emory', 'GIT')
 K = length(site.name)
 
 
 
 ## read in RDS data file, pooled data
-url_mydata = 'https://github.com/chongliang-luo/UNMC_workshop/raw/main/data/COVID_LOS.rds' # github repo
+url_mydata = 'https://github.com/chongliang-luo/GSU_workshop/raw/main/data/COVID_LOS.rds' # github repo
 COVID_LOS = readRDS(gzcon(url(url_mydata)))    # read in my data from github repo
  
 ########################### END: Setup ##############################
@@ -77,8 +86,8 @@ for(sid in site.name){
 COVID_LOS_split = split(COVID_LOS, by='site') 
 ## setup control
 control <- list(project_name = 'COVID hospitalization length of stay (DLMM)',
-                sites = c('MedicalCenter', 'Lincoln', 'Omaha', 'Kearney'),
-                lead_site = 'MedicalCenter', 
+                sites = site.name,
+                lead_site = 'GSU', 
                 step = 'initialize',
                 model = 'DLM',
                 family = 'gaussian',
@@ -106,10 +115,10 @@ pda(site_id = control$lead_site, control=control, dir=mydir)
 
 
 # STEP 2: calculate AD, read the R output  
-pda(site_id ='Kearney', ipdata = COVID_LOS_split$Kearney, dir=mydir)
-pda(site_id ='Omaha', ipdata = COVID_LOS_split$Omaha, dir=mydir)
-pda(site_id ='Lincoln', ipdata = COVID_LOS_split$Lincoln, dir=mydir)
-pda(site_id ='MedicalCenter', ipdata = COVID_LOS_split$MedicalCenter, dir=mydir)
+pda(site_id ='GIT', ipdata = COVID_LOS_split$GIT, dir=mydir)
+pda(site_id ='Emory', ipdata = COVID_LOS_split$Emory, dir=mydir)
+pda(site_id ='UGA', ipdata = COVID_LOS_split$UGA, dir=mydir)
+pda(site_id ='GSU', ipdata = COVID_LOS_split$GSU, dir=mydir)
 
 
 
@@ -169,7 +178,7 @@ data.frame(site = control$sites,
 ## Let's try another naive federated analysis method: 
 # By averaging individual estimates, this is called "meta-estimator" 
 
-# site "Kearney" has no Q1, let's manually correct it (fill it with NA)
+# site "GIT" has no Q1, let's manually correct it (fill it with NA)
 colnames(bi) = colnames(sei) = site.name
 bi[,4] = c(bi[1:6,4],NA,bi[7:15,4]) 
 sei[,4] = c(sei[1:6,4],NA,sei[7:15,4])

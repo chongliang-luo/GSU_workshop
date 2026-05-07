@@ -1,5 +1,5 @@
 ################################################################################
-################   UNMC workshop: PDA-OTA practice #2 ODAL  ####################
+################   GSU workshop: PDA-OTA practice #2 ODAL  ####################
 ################################################################################
  
 
@@ -17,7 +17,15 @@ require(minqa)
 require(numDeriv)
 
 
-## let's directly source pda functions from Github, please don't try to install from CRAN or Github
+
+## For this workshop we will use the pda package. 
+#  install the latest version from GitHub:
+install.packages("devtools")
+library(devtools)
+devtools::install_github("penncil/pda")
+library(pda)
+
+# You can also directly source the functions we will be using from Github (no need to install the whole package).
 source('https://github.com/Penncil/pda/raw/master/R/pda.R')
 source('https://github.com/Penncil/pda/raw/master/R/DLM.R')
 source('https://github.com/Penncil/pda/raw/master/R/dlmm.R')
@@ -28,22 +36,22 @@ source('https://github.com/Penncil/pda/raw/master/R/ODAL.R')
 
 ## local working directory
 # ***CHANGE THIS TO YOUR DIR***
-setwd('/Users/chongliang/Dropbox/PDA-git/UNMC_workshop/run_examples/ota_cloud') 
+setwd('/Users/chongliang/Dropbox/GSU_PDA_tutorial/GSU workshop/GSU_workshop/GSU_workshop/run_examples/ota_cloud') 
 # ***CHANGE THIS TO YOUR SITE***
-mysite = 'MedicalCenter'      # 'MedicalCenter', 'Lincoln', 'Omaha', 'Kearney'
+mysite = 'GSU'      # 'GSU', 'UGA', 'Emory', 'GIT',  
 
 
 
 mydir = 'fetal_loss_ODAL'       # my project working dir 
 dir.create(mydir)               # create project working dir
-site.name = c('MedicalCenter', 'Lincoln', 'Omaha', 'Kearney')
+site.name = c('GSU', 'UGA', 'Emory', 'GIT')
 K = length(site.name)
 
 
 
 
 ## read in RDS data file 
-url_mydata = 'https://github.com/chongliang-luo/UNMC_workshop/raw/main/data/fetal_loss.rds' # github repo
+url_mydata = 'https://github.com/chongliang-luo/GSU_workshop/raw/main/data/fetal_loss.rds' # github repo
 fetal_loss = readRDS(gzcon(url(url_mydata)))    # read in my data from github repo
 
 ########################### END: Setup ##############################
@@ -80,8 +88,8 @@ fetal_loss_split = split(fetal_loss, by='site')
 
 ## setup control
 control <- list(project_name = 'Medication use and fetal loss (ODAL)',
-                sites = c('MedicalCenter', 'Lincoln', 'Omaha', 'Kearney'),
-                lead_site = 'MedicalCenter', 
+                sites = site.name,
+                lead_site = 'GSU', 
                 step = 'initialize',
                 model = 'ODAL',
                 family = 'binomial',
@@ -106,20 +114,20 @@ pda(site_id = control$lead_site, control=control, dir=mydir)
 
 
 # STEP 2: calculate AD (individual estimates), read the R output  
-pda(site_id ='Kearney', ipdata = fetal_loss_split$Kearney, dir=mydir)
-pda(site_id ='Omaha', ipdata = fetal_loss_split$Omaha, dir=mydir)
-pda(site_id ='Lincoln', ipdata = fetal_loss_split$Lincoln, dir=mydir)
-pda(site_id ='MedicalCenter', ipdata = fetal_loss_split$MedicalCenter, dir=mydir)
+pda(site_id ='GIT', ipdata = fetal_loss_split$GIT, dir=mydir)
+pda(site_id ='Emory', ipdata = fetal_loss_split$Emory, dir=mydir)
+pda(site_id ='UGA', ipdata = fetal_loss_split$UGA, dir=mydir)
+pda(site_id ='GSU', ipdata = fetal_loss_split$GSU, dir=mydir)
 # pda(site_id = control$lead_site, ipdata = fetal_loss_split[[control$lead_site]], dir=mydir)
 # STEP 3: control file is automatically updated... 
 
 
 
 # STEP 4: calculate AD (likelihood derivatives), read the R output 
-pda(site_id ='Kearney', ipdata = fetal_loss_split$Kearney, dir=mydir)
-pda(site_id ='Omaha', ipdata = fetal_loss_split$Omaha, dir=mydir)
-pda(site_id ='Lincoln', ipdata = fetal_loss_split$Lincoln, dir=mydir)
-pda(site_id ='MedicalCenter', ipdata = fetal_loss_split$MedicalCenter, dir=mydir)
+pda(site_id ='GIT', ipdata = fetal_loss_split$GIT, dir=mydir)
+pda(site_id ='Emory', ipdata = fetal_loss_split$Emory, dir=mydir)
+pda(site_id ='UGA', ipdata = fetal_loss_split$UGA, dir=mydir)
+pda(site_id ='GSU', ipdata = fetal_loss_split$GSU, dir=mydir)
 # pda(site_id = control$lead_site, ipdata = fetal_loss_split[[control$lead_site]], dir=mydir)
 
 
@@ -143,7 +151,7 @@ pda(site_id = control$lead_site, ipdata = fetal_loss_split[[control$lead_site]],
 config <- getCloudConfig(site_id=mysite, dir=mydir)
 fit.odal <- pdaGet(name = paste0(control$lead_site,'_estimate'), config = config)
 fit.odal
- 
+fit.odal$setilde = sqrt(diag(solve(fit.odal$Htilde*nrow(fetal_loss))))
 
 ## Let's also compare ODAL with other methods...
 ## Let's fit Logistic regression using pooled data 
@@ -157,7 +165,7 @@ sepool = round(summary(fit.pooled)$coef[,2], 4)
 # By averaging individual estimates, this is called "meta-estimator" 
 # first fit a logistic regression model at each site
 
-# site "Kearney" has no coef for Asian, let's manually correct it (fill it with NA)
+# site "GIT" has no coef for Asian, let's manually correct it (fill it with NA)
 bi[,4] = c(bi[1:3,4],NA,bi[4:7,4]) 
 sei[,4] = c(sei[1:3,4],NA,sei[4:7,4]) 
 
